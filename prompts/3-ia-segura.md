@@ -1,0 +1,13 @@
+Quero montar, numa pasta nova chamada "ia-segura" nos meus Documentos, um kit simples para usar IA na minha empresa sem vazar dado e sem instalar coisa perigosa. Você constrói, eu aprovo. Siga estes passos, em linguagem simples, e me mostre o que fez a cada passo.
+
+1. Crie a pasta e, dentro dela:
+   - `politica-de-ia.md`: uma página para mim e para quem trabalha comigo, em linguagem de gente: o que nunca colar numa IA (senha, chave Pix, número de cartão, CPF e dados de cliente, contrato com nome), o que pode (texto de post, pergunta geral, tabela sem nome), o que fazer antes de instalar qualquer extensão ou "skill" baixada, e o básico da LGPD para pequena empresa (dado de cliente só para o que ele autorizou, guardado com cuidado, apagado quando não precisa mais). Sem juridiquês e sem prometer que isso basta para a lei: no fim, uma linha dizendo que é orientação, não parecer jurídico.
+   - `CLAUDE.md` com as regras da pasta: não ler `.env` nem arquivos com "senha" no nome; antes de qualquer comando que apague, baixe ou envie algo, parar e pedir o meu sim; nunca guardar dado de cliente em arquivo.
+   - `.claude/settings.json` com travas: negar `rm`, `curl`, `wget`, `sudo`, `git push`, a leitura de `.env` e de arquivos com "senha" no nome. Explique cada trava numa frase.
+   - Duas skills em `.claude/skills/`:
+     a) `/antes-de-colar`: eu colo um texto que quero mandar para outra IA (ChatGPT, Gemini), para um grupo ou para alguém de fora da empresa; senha, número de cartão e chave eu nunca colo, nem aqui. Você aponta o que é sensível (CPF, telefone, e-mail, cartão, senha, chave, endereço, nome de cliente) e devolve a versão mascarada, pronta para colar ([CPF], [TELEFONE], [CLIENTE 1]…). Você não guarda o texto original em arquivo nenhum.
+     b) `/conferir-skill`: eu aponto uma pasta de skill ou um arquivo que baixei; você lê sem executar nada e me diz, em linguagem simples, o que ela faz, quais comandos ela roda, se ela baixa ou envia algo para a internet, se ela lê arquivos fora da pasta dela, e dá um veredito: "pode instalar", "instale com cuidado (motivo)" ou "não instale (motivo)".
+2. Teste as duas: um texto inventado com dados falsos de cliente para o /antes-de-colar, e uma skill inventada com um comando escondido que envia arquivos para a internet para o /conferir-skill. Mostre os resultados.
+3. No fim, me diga o que ficou pronto e como eu uso (abrir a pasta ia-segura numa conversa nova e digitar /antes-de-colar ou /conferir-skill), e sugira onde deixar a política para a equipe ler.
+
+Não instale nada, não envie nada e não mude nada fora da pasta ia-segura sem o meu sim. Arquivos dentro de `.claude/` o Claude só grava com a minha permissão: peça e espere o meu sim, em vez de me deixar copiar à mão.
